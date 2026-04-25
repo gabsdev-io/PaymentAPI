@@ -1,0 +1,17 @@
+services: 
+  mysql_db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+    restart: "always"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    networks:
+      - backend_network
+
+
+networks:
+  backend_network:
+    driver: bridge
